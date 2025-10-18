@@ -1,97 +1,277 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Contact Manager App - Lab 3
 
-# Getting Started
+A comprehensive Contact Management application built with React Native demonstrating mastery of core components, interactive forms, and accessibility best practices.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- ✅ Contact list with search functionality
+- ✅ Add/Edit contact forms with real-time validation
+- ✅ Contact details view with image support
+- ✅ Favorite contacts management
+- ✅ Call, message, and email integration
+- ✅ Smooth animations and transitions
+- ✅ Accessibility compliance
+- ✅ Performance optimizations
+- ✅ Persistent storage using AsyncStorage
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Prerequisites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Node.js v22.14.0
+- npm 11.6.0
+- Android Studio 2025.1.3
+- Android SDK (API 31 & 33)
+- Git version 2.51.0
 
-```sh
-# Using npm
-npm start
+## Installation
 
-# OR using Yarn
-yarn start
+1. **Navigate to project directory:**
+
+   ```powershell
+   cd C:\Coding\CPAN213\ContactManagerApp
+   ```
+
+2. **Install dependencies (already done during setup):**
+
+   ```powershell
+   npm install
+   ```
+
+3. **Start Metro bundler:**
+
+   ```powershell
+   npx react-native start
+   ```
+
+4. **Run on Android (in a new terminal):**
+   ```powershell
+   cd C:\Coding\CPAN213\ContactManagerApp
+   npx react-native run-android
+   ```
+
+## Project Structure
+
+```
+ContactManagerApp/
+├── src/
+│   ├── components/
+│   │   └── common/
+│   │       ├── ContactListItem.js
+│   │       ├── CustomButton.js
+│   │       ├── CustomInput.js
+│   │       └── LoadingSpinner.js
+│   ├── data/
+│   │   └── contactsData.js
+│   ├── screens/
+│   │   ├── AddContact/
+│   │   │   └── AddContactScreen.js
+│   │   ├── ContactDetails/
+│   │   │   └── ContactDetailsScreen.js
+│   │   └── ContactList/
+│   │       └── ContactListScreen.js
+│   ├── styles/
+│   │   └── globalStyles.js
+│   └── utils/
+│       └── ContactContext.js
+├── android/
+├── ios/
+├── App.tsx
+└── package.json
 ```
 
-## Step 2: Build and run your app
+## Key Components
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 1. CustomInput Component
 
-### Android
+- Animated floating labels
+- Icon support (left and right)
+- Real-time validation
+- Password visibility toggle
+- Multiline support
+- Accessibility compliant
 
-```sh
-# Using npm
-npm run android
+### 2. ContactListItem Component
 
-# OR using Yarn
-yarn android
+- Avatar display with fallback initials
+- Favorite indicator
+- Quick action buttons (call, message, favorite)
+- Optimized rendering with React.memo
+- Full accessibility support
+
+### 3. Contact Context
+
+- Centralized state management
+- AsyncStorage integration
+- CRUD operations for contacts
+- Automatic data persistence
+
+### 4. Navigation
+
+- React Navigation v6
+- Native Stack Navigator
+- Proper screen transitions
+- Parameter passing between screens
+
+## Accessibility Features
+
+- All interactive elements have proper accessibility labels
+- Screen reader support
+- Accessibility hints for complex interactions
+- Proper accessibility roles
+- High contrast text
+- Touch target sizes meet WCAG guidelines
+
+## Performance Optimizations
+
+- FlatList with optimized rendering
+- React.memo for list items
+- useMemo for filtered/sorted data
+- useCallback for event handlers
+- Proper key extraction
+- removeClippedSubviews enabled
+- Windowing configuration
+
+## Testing the App
+
+1. **Add a Contact:**
+
+   - Tap the floating "+" button
+   - Fill in contact details
+   - Tap "Add Contact"
+
+2. **Search Contacts:**
+
+   - Use the search bar at the top
+   - Search by name, company, or email
+
+3. **View Contact Details:**
+
+   - Tap any contact in the list
+   - View full contact information
+   - Use quick action buttons
+
+4. **Edit a Contact:**
+
+   - Open contact details
+   - Tap "Edit Contact"
+   - Modify information
+   - Tap "Update Contact"
+
+5. **Delete a Contact:**
+
+   - Open contact details
+   - Tap "Delete Contact"
+   - Confirm deletion
+
+6. **Favorite Contacts:**
+   - Tap the star icon on any contact
+   - Favorites appear at the top of the list
+
+## Submission Instructions
+
+### 1. Prepare Screenshots
+
+Take screenshots of:
+
+- Contact list screen (with search)
+- Add contact form
+- Contact details view
+- Edit contact form
+- Empty state
+- Favorite contacts
+
+### 2. Create Lab Report
+
+Include in your report:
+
+- Screenshots of all app screens
+- Code snippets highlighting key implementations
+- Accessibility testing results
+- Performance optimization explanations
+- Challenges faced and solutions
+- Time spent on each section
+
+### 3. GitHub Repository Setup
+
+```powershell
+# Initialize Git (if not already done)
+cd C:\Coding\CPAN213\ContactManagerApp
+git init
+
+# Create a new branch for submission
+git checkout -b blackboxai/lab3-contact-manager
+
+# Add all files
+git add .
+
+# Commit changes
+git commit -m "Complete Lab 3: Contact Manager App with all features"
+
+# Add remote repository (replace with your GitHub repo URL)
+git remote add origin https://github.com/YOUR_USERNAME/ContactManagerApp.git
+
+# Push to GitHub
+git push -u origin blackboxai/lab3-contact-manager
 ```
 
-### iOS
+### 4. Create Pull Request
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+1. Go to your GitHub repository
+2. Click "Compare & pull request"
+3. Add description with:
+   - Features implemented
+   - Technologies used
+   - Any additional notes
+4. Submit the pull request
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### 5. Submit to LMS
 
-```sh
-bundle install
+Upload to course LMS:
+
+- Lab report PDF
+- GitHub repository link
+- Screenshots folder
+- Any additional documentation
+
+## Technologies Used
+
+- React Native 0.82.0
+- React Navigation 6.x
+- AsyncStorage
+- React Native Vector Icons
+- TypeScript
+
+## Common Issues and Solutions
+
+### Issue: Metro bundler not starting
+
+**Solution:**
+
+```powershell
+npx react-native start --reset-cache
 ```
 
-Then, and every time you update your native dependencies, run:
+### Issue: Android build fails
 
-```sh
-bundle exec pod install
+**Solution:**
+
+```powershell
+cd android
+./gradlew clean
+cd ..
+npx react-native run-android
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Issue: Icons not showing
 
-```sh
-# Using npm
-npm run ios
+**Solution:** Make sure you've added the vector icons configuration to `android/app/build.gradle` and rebuilt the app.
 
-# OR using Yarn
-yarn ios
-```
+## Student Information
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+- **Course:** CPAN 213 - Cross-Platform Mobile Application Development
+- **Lab:** Lab 3 - Building Interactive UI with Core Components
+- **Instructor:** Horia Humaila
+- **Due Date:** October 8, 2025
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## License
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is created for educational purposes as part of CPAN 213 coursework.
